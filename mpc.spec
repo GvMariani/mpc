@@ -1,20 +1,17 @@
 Summary:	Command-line client for MPD
 Name:	mpc
-Version:	0.35
-Release:	2
-License:	GPLv2+
+Version:	0.36
+Release:	1
+License:	GPL-2.0-or-later
 Group:	Sound
 Url:		https://www.musicpd.org/
 Source0:	http://www.musicpd.org/download/mpc/0/%{name}-%{version}.tar.xz
 Source100:	mpc.rpmlintrc
-Patch0:	mpc-0.35-add-status-currenttimems.patch
-Patch1:	mpc-0.35-fix-no_status.patch
-Patch2:	mpc-0.35-add-status-updateid.patch
-Patch3:	mpc-0.35-add-command-tags.patch
 BuildRequires:	meson
-BuildRequires:	python3dist(sphinx)
+BuildRequires:	ninja
 BuildRequires:	rsync
-BuildRequires:	libmpdclient-devel >= 2.21
+BuildRequires:	libmpdclient-devel >= 2.20
+BuildRequires:	python3dist(sphinx)
 
 %description
 A command line tool to interface MPD. Scriptable!
@@ -32,6 +29,9 @@ Features:
 
 %prep
 %autosetup -p1
+
+# Fix FSF address
+sed -i 's/51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA/31 Milk Street, # 960789, Boston, MA 02196, USA/g' COPYING
 
 
 %build
